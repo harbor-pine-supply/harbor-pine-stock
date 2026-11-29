@@ -1,3 +1,14 @@
+# >>> harness kit (install --uninstall removes this block)
+.scratch/
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+secrets/**
+!.env.example
+# <<< harness kit
 node_modules/
 .env
 .scratch/

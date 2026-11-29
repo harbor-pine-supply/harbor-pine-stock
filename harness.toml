@@ -1,0 +1,121 @@
+# harness.toml: the one file you tailor. Agents can read it but never change it (it's a protected path).
+# Every hook reads it on every call. If it's missing or broken, the hooks block (fail closed): fix it by hand,
+# then run the doctor (tools/harness/doctor.py or doctor.mjs).
+
+[project]
+name = "harbor-pine-stock-advisor"
+default_branch = "main"
+runtime = "node"              # what runs the hooks: "python" (3.11+) or "node" (20+)
+python = ""                # how hooks start Python on this machine; empty when runtime is "node"
+owners = []                        # who reviews harness changes, for .github/CODEOWNERS: ["@you", "@your-org/leads"].
+                                   # Set it, then run the installer again to fill CODEOWNERS in.
+
+[commands]
+# The install can't know your test command, so these start empty. Fill them in, for example:
+#   quick = "python3 -m pytest -q -x"     (after each edit; one line back)
+#   check = "python3 -m pytest -q"        (the full check)
+#   lint  = "npx eslint ."                (optional)
+quick = ""
+check = ""
+lint = ""
+
+# The full check (tools/harness/check) runs its built-ins, then each step here, then lint. CI runs the same command.
+# [[check.steps]]
+# name = "tests"
+# run = "python3 -m pytest -q"
+# expect = '[1-9][0-9]* passed'          # so "0 tests ran" fails
+
+[[check.steps]]
+name = "no-silent-failure"
+run = "node tools/harness/no-silent-failure.mjs"
+
+[[check.steps]]
+name = "no-config-fallback"
+run = "node tools/harness/no-config-fallback.mjs"
+
+
+[code_guards]
+# The code guards in the full check: the Python guards (python runtime) or the JS/TS guards (node runtime). An error
+# that's caught and ignored ("except Exception: pass", "catch {}") fails unless its line says why: "silent-ok: <why>"
+# in a comment. The JS/TS guards read code with the project's own TypeScript parser: npm i -D @typescript/typescript6
+python_paths = ["**/*.py"]         # which tracked Python files they read
+js_paths = ["**/*.js", "**/*.mjs", "**/*.cjs", "**/*.jsx", "**/*.ts", "**/*.mts", "**/*.cts", "**/*.tsx"]
+                                   # which tracked JS/TS files they read (never under node_modules/)
+required_env = []                  # settings that must never get a default, e.g. ["DATABASE_URL"]: then
+                                   # os.getenv("DATABASE_URL", "sqlite://") and process.env.DATABASE_URL ?? "x" fail
+
+[secrets]
+# A pattern without / matches the file name anywhere; with / it matches from the project root.
+paths = [".env", ".env.*", "*.pem", "*.key", "*.pfx", "*.p12", "secrets/**"]
+allow = [".env.example"]           # exact file names that are safe to read (names only, no values)
+
+[protected]
+# Agents may read these but not change them. Keep the harness itself here, so it can't switch itself off.
+paths = [
+  ".claude/**",
+  "tools/harness/**",
+  ".github/**",
+  ".git/**",
+  "harness.toml",
+  "CLAUDE.md",
+  "AGENTS.md",
+  "logs/**",
+]
+
+[git]
+blocked = [
+  "push --force", "push -f", "reset --hard", "clean -f", "clean --force", "checkout --",
+  "branch -D", "branch --delete --force", "branch -d -f",
+]
+protect_default_branch = true      # no pushes to it, no bare "git push"
+branch_prefixes = ["feat/", "fix/", "chore/", "docs/"]   # an empty list turns the branch-name rule off
+
+[github]
+block_self_merge = true            # agents open pull requests; a person merges and approves
+# For tools/harness/setup_branch_rules (the rules GitHub enforces on every pull request into the default branch):
+required_checks = ["check", "dependency-review"]   # job names in .github/workflows/harness.yml; drop
+                                   # "dependency-review" on a private repo without GitHub Advanced Security
+approvals = 1                      # reviews a pull request needs; 0 on a one-person project (GitHub never
+                                   # counts your own approval)
+gh = "gh"                          # how to start the GitHub CLI
+
+[waits]
+block_name_polling = true          # no "wait until process X is gone" loops
+
+[live_state]
+# Commands that change something outside the repo. Each needs a state note first (what, current value,
+# what else reads it, how you'll verify), then an Outcome: line after it ran. Add your own cloud's CLI.
+patterns = [
+  'az\s+\S+.*\s(update|create|delete|start|stop|set|restart|scale|assign)\b',
+  'terraform\b.*\s(apply|destroy|import)\b',
+  'kubectl\b.*\s(apply|delete|scale|patch|edit|replace|set|rollout\s+restart)\b',
+  'gh\s+api\b.*(-X\s*|--method[=\s]+)(PATCH|PUT|DELETE|POST)\b',
+  'gh\s+api\s+graphql\b.*\bmutation\b',
+  'setup[_-]branch[_-]rules\b.*\s--apply\b',   # the kit's own: it changes GitHub's rules
+]
+notes_dir = ".scratch/harness/state-notes"
+
+[after_edit]
+paths = ["src/**", "lib/**", "app/**", "tests/**", "test/**"]   # edits here run commands.quick
+timeout_seconds = 300
+
+# Companion rules: a change of one kind needs a change of another before the agent says it's done. When one
+# doesn't apply, a person records why in the file the message names, under .github/companion-acks/ (committed with
+# the change and protected, so an agent can't write its own reason). The full check runs the same rules in CI.
+# [[companions]]
+# when = "src/**"
+# needs = "tests/**"
+# why = "every change gets a test"
+
+[review]
+command = "codex exec --sandbox read-only"   # the second opinion; it reads the request on stdin
+required = true
+
+[handoff]
+dir = "docs/handoffs"
+
+[plans]
+# start <package> refuses until docs/plans/YYYY-MM-DD-<package>.md has a heading for each section, each with content.
+dir = "docs/plans"
+required_sections = ["Goal", "In scope", "Out of scope", "Done when", "How to verify", "Threat model"]
+criteria_section = "Done when"     # needs a list item: a criterion that can fail ("" turns this off)
