@@ -1,0 +1,138 @@
+{
+  "created": [],
+  "files": {
+    ".claude/agents/builder.md": "f76f0fdf4be2c5c166844d96fc078e9071654a66fd0f170aa8fbbbbd88c4ecc3",
+    ".claude/agents/diagnoser.md": "66fafbd46476d14c3f0d570c742d449cdb9211a3ab5e1ffbaf3e57401b6a89c7",
+    ".claude/agents/explorer.md": "ce7dba235ec975549ba7d1e1949b604dd9d98f3dad2f43d7208ee4836b1af939",
+    ".claude/agents/verifier.md": "01fa0ae535141854f658a7a2f1bb205e6675beac74641cb8f39d9f758f9db75f",
+    ".claude/skills/change-with-rules/SKILL.md": "63e1a375524f9557f07d090c80f3141470a23327cce39c49e9556a3f48b5de39",
+    ".claude/skills/handoff/SKILL.md": "8725084e7100212d7b2202c9a56433f422a630a822a5beaf71c5c3248aa18fba",
+    ".claude/skills/pr-ready/SKILL.md": "55dae2d129649a3db550c58ce6c915423c590c619d8bcee8a2e17e8d11d081f4",
+    ".github/CODEOWNERS": "59128d70f571ddc3057ebd823db084441da162b90fe34a90235f0163dc24b234",
+    ".github/dependabot.yml": "3edeb6219e91c371fe24a4fdfdf51f141a67aef25b21809e82584f401700637d",
+    ".github/pull_request_template.md": "1e012f72c78c51b0336a0be4cee19ebd180ababbe8eae0b0d93e0e6232828160",
+    ".github/workflows/harness.yml": "10db2b424cbc3703260f328a85d30c5fd7794ac21d514325e331c60dc37bcfeb",
+    "AGENTS.md": "935fe27bdcc64043fc58173b99e5d95e9c4baad9f0ec0d17431328b6d1122b7c",
+    "docs/COORDINATION.md": "864a5d89f7bfa095695ad0a572479759de85073ad5000ef2819e3ce148c630fc",
+    "docs/decisions/TEMPLATE.md": "de2ba94e7449e9382152be490d7effb95e882dc7cd22839c24efc973b39eb75b",
+    "docs/handoffs/TEMPLATE.md": "34354c76ab70425837813fec64b9e2d4b349a000a73d96656c9faaa90fa3fa22",
+    "docs/plans/TEMPLATE.md": "8bbf610e5414c8e64b4e84b71354f3b64ece6e82a4a8ff46734eb6b71e912a26",
+    "harness.toml": "54dd3340bc262fa93515fd877346b62b2c352203418f7249abcb02030e6008f6",
+    "tools/harness/after-edit.mjs": "7cdc5dfc07c43f64edecc8e55e5dfa7bce510907365707eae1b17cfb8471eb59",
+    "tools/harness/audit.mjs": "54147c62666a8a9aeb39fabc35d0367f3a6e87592a16ccebfe0b80074661436b",
+    "tools/harness/before-stop.mjs": "f0c7ac88d0aba0e33cfb95439053003db1e3fc2e16ce27cee6ff9c628ad9aa3f",
+    "tools/harness/check.mjs": "ca676e81bb9d55dbcb188881d8f245c826481dd865adc1d2d0a1522b421533a3",
+    "tools/harness/common.mjs": "8eeb17883d561656af61fe75d037d44488dff6396658b4148aa8b2bc265e1e19",
+    "tools/harness/doctor.mjs": "878ae440e3a1386305bc96f62ff35266e9cdd7abe79294b41b50955d8b23d552",
+    "tools/harness/guard-commands.mjs": "090632cfaa9910d95c7c126ad9c3a140839b5cd52d02fbb60866c6cbb5685079",
+    "tools/harness/guard-files.mjs": "122099c7522781a68af1fb59d04df5ec41f460a9c8a3d2effb9a7d4152e32768",
+    "tools/harness/ledger-cli.mjs": "5e0a509a1e07f79d917d6b0bc118b05dcf90a4dfa2a8dd144923c0e8050d6578",
+    "tools/harness/ledger.mjs": "39ca80c7fb430c478a3ba2331697757e4f8483bda7b2a4e00061b4ebc16f88e9",
+    "tools/harness/no-config-fallback.mjs": "4209cd2ae49e9529b4e19052e1c54e47f062a68bfa68d542027c776b8e4c1d65",
+    "tools/harness/no-silent-failure.mjs": "2bafc0df7be435e2cf583733920abcf3291dfb9b726a1b251c7de8732310b490",
+    "tools/harness/review.mjs": "7876e72f2869e109184b54b857d4309fd4db6044b51f8cadc86b70408c60a9c1",
+    "tools/harness/rules-after-edit.mjs": "90dab9b9b3b8d18bdb86ba3aaaaf3dc91c5251d0d42ef8ebea92c90004a452dc",
+    "tools/harness/rules-before-stop.mjs": "3d405c47fd481585ad9bfb3df82833fc7435724da847f86477174bdfaca80827",
+    "tools/harness/rules-branch-rules.mjs": "65b89d83ccf5eee3524ee7942ae283e286ba001d154570e334f9596bbb022ecd",
+    "tools/harness/rules-check.mjs": "f44b84c508db42099250aec6ed766ac2c5dbb305228606deb601638bb3eebaa9",
+    "tools/harness/rules-code-guards.mjs": "62334817050f419e658ff94e3a4bdcd08a71592a9c2eb9c88eee912827817f3f",
+    "tools/harness/rules-commands.mjs": "de5443deed8a586becfb602bf2779e620a425d7401a5c9efee5aaf41a1d5f820",
+    "tools/harness/rules-doctor.mjs": "765f732681616c24415d46f7a0d564a78864060483a8739b57409f790974f61f",
+    "tools/harness/rules-files.mjs": "15b2dea2c55b178c6487eb26a85cd6fada2690d3ae8475bff9ab1f85aaabf93b",
+    "tools/harness/rules-review.mjs": "187b6d25b086f719bc33c393a28592c742eedab9a43c00763ec28b7087931aed",
+    "tools/harness/rules-session.mjs": "05e77a80fa215e69570af1604b7a5b4c3b57faf4a07df6cc0a29b62c03c563e7",
+    "tools/harness/rules-start.mjs": "597cd0f22eefadb76dba0f84e7173eecac924058450eeb8c6613499a4ab0b228",
+    "tools/harness/run-tree.mjs": "ad944fa8196997f1be3cf6183fdaf8a42ee278b284d29f0f3756c4237bd2e0c0",
+    "tools/harness/session-start.mjs": "93cc218e3abf15cf184011f5ac6ef5449ec8b9aa034a4a72f216ff6aa7e2348f",
+    "tools/harness/setup-branch-rules.mjs": "b1fb91473b32b873103a11346d70d8ed6da545e5fbfb24c1dc63b47634f86e6a",
+    "tools/harness/start.mjs": "b3e5692e2be0d0ab05b7c87211071245823f592aa833493d6864d49c825a5811",
+    "tools/harness/toml.mjs": "ebdccbd29d5c3324456dd837a6108f41585dc93a38627119dbce8feba4e6f736"
+  },
+  "kit": "1c-iii",
+  "previous": {
+    "counts": {},
+    "files": {},
+    "groups": {}
+  },
+  "runtime": "node",
+  "settings": {
+    "created": false,
+    "deny": [
+      "Read(*.pem)",
+      "Read(*.key)",
+      "Read(*.pfx)",
+      "Read(*.p12)",
+      "Read(secrets/**)",
+      "Edit(.claude/**)",
+      "Edit(tools/harness/**)",
+      "Edit(.github/**)",
+      "Edit(.git/**)",
+      "Edit(harness.toml)",
+      "Edit(CLAUDE.md)",
+      "Edit(AGENTS.md)",
+      "Edit(logs/**)"
+    ],
+    "groups": {
+      "after_edit": {
+        "hooks": [
+          {
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/tools/harness/after-edit.mjs"
+            ],
+            "command": "node",
+            "timeout": 360,
+            "type": "command"
+          }
+        ],
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit"
+      },
+      "before_stop": {
+        "hooks": [
+          {
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/tools/harness/before-stop.mjs"
+            ],
+            "command": "node",
+            "type": "command"
+          }
+        ]
+      },
+      "guard_commands": {
+        "hooks": [
+          {
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/tools/harness/guard-commands.mjs"
+            ],
+            "command": "node",
+            "onFailure": "block",
+            "type": "command"
+          }
+        ],
+        "matcher": "Bash|PowerShell"
+      },
+      "guard_files": {
+        "hooks": [
+          {
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/tools/harness/guard-files.mjs"
+            ],
+            "command": "node",
+            "onFailure": "block",
+            "type": "command"
+          }
+        ]
+      },
+      "session_start": {
+        "hooks": [
+          {
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/tools/harness/session-start.mjs"
+            ],
+            "command": "node",
+            "type": "command"
+          }
+        ]
+      }
+    }
+  }
+}
