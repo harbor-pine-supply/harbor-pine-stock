@@ -1,1 +1,21 @@
+# >>> harness kit (install --uninstall removes this block)
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.pdf binary
+*.zip binary
+*.gz binary
+*.woff binary
+*.woff2 binary
+*.mp4 binary
+*.pfx binary
+*.p12 binary
+# <<< harness kit
 * text=auto eol=lf
