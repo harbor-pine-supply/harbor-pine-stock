@@ -1,0 +1,10 @@
+# A person owns every change to the harness: a pull request that touches these paths needs their review.
+# Written by the harness kit from [project] owners in harness.toml; change the owners there, then run the installer
+# again. It only blocks a merge when the branch rules require code-owner review.
+# No owners yet, so nothing below is in effect. Set [project] owners, then run the installer again.
+# /.claude/ @your-github-name
+# /tools/harness/ @your-github-name
+# /.github/ @your-github-name
+# /harness.toml @your-github-name
+# /CLAUDE.md @your-github-name
+# /AGENTS.md @your-github-name
