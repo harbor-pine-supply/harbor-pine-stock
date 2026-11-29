@@ -1,0 +1,10 @@
+# Dependabot keeps the pinned actions in .github/workflows current: it opens a pull request when one has a new
+# release, so the pins don't go stale. Add your own package ecosystem (pip, npm, ...) below if you want the same for it.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 14
