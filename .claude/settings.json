@@ -21,7 +21,20 @@
       "Read(!.env.example)",
       "Edit(./data/**)",
       "Bash(git push origin main:*)",
-      "Bash(gh pr merge:*)"
+      "Bash(gh pr merge:*)",
+      "Read(*.pem)",
+      "Read(*.key)",
+      "Read(*.pfx)",
+      "Read(*.p12)",
+      "Read(secrets/**)",
+      "Edit(.claude/**)",
+      "Edit(tools/harness/**)",
+      "Edit(.github/**)",
+      "Edit(.git/**)",
+      "Edit(harness.toml)",
+      "Edit(CLAUDE.md)",
+      "Edit(AGENTS.md)",
+      "Edit(logs/**)"
     ]
   },
   "hooks": {
@@ -29,7 +42,38 @@
       {
         "matcher": "Read|Edit|Write|NotebookEdit|Grep|Glob|Bash",
         "hooks": [
-          { "type": "command", "command": "node", "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/protect-files.mjs"] }
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/protect-files.mjs"
+            ]
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/tools/harness/guard-files.mjs"
+            ],
+            "onFailure": "block"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/tools/harness/guard-commands.mjs"
+            ],
+            "onFailure": "block"
+          }
         ]
       }
     ],
@@ -37,7 +81,52 @@
       {
         "matcher": "Edit|Write",
         "hooks": [
-          { "type": "command", "command": "node", "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/check-after-edit.mjs"] }
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/check-after-edit.mjs"
+            ]
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/tools/harness/after-edit.mjs"
+            ],
+            "timeout": 360
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/tools/harness/before-stop.mjs"
+            ]
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/tools/harness/session-start.mjs"
+            ]
+          }
         ]
       }
     ]
